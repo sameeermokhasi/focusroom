@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #fafafa !important;
+    color: #111827;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-violet-bright ring-offset-2 ring-offset-midnight rounded-sm;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-violet-bright hover:bg-violet text-white font-medium px-5 py-2.5 rounded-xl
+      transition-all duration-200 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-text-muted hover:text-text-primary hover:bg-surface px-4 py-2 rounded-lg
+      transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface border border-slate-200/60 shadow-sm rounded-2xl;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  .avatar-ring-focusing {
+    @apply ring-2 ring-mint ring-offset-2 ring-offset-surface;
+  }
+
+  .avatar-ring-break {
+    @apply ring-2 ring-amber ring-offset-2 ring-offset-surface;
+  }
+}
+
+/* Ambient sound indicator */
+@keyframes ambientPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.ambient-active {
+  animation: ambientPulse 2s ease-in-out infinite;
+}
+
+/* Landing page gradient */
+.landing-gradient {
+  background: radial-gradient(circle at 15% 20%, rgba(255, 237, 213, 0.5) 0%, transparent 45%),
+              radial-gradient(circle at 85% 80%, rgba(224, 242, 254, 0.6) 0%, transparent 50%),
+              #fafafa;
+}
+
+/* Timer ring */
+.timer-ring-track {
+  stroke: #e2e8f0;
+}
+
+.timer-ring-progress {
+  stroke: #10b981;
+  transition: stroke-dashoffset 1s linear;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 2px; }
